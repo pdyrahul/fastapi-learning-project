@@ -34,6 +34,11 @@ async def health_check():
     return {"status": "healthy", "api": "FastAPI"}
 
 
+@app.get("/info", tags=["root"])
+async def info():
+    return {"app": "FastAPI Learning", "version": "0.1.0"}
+
+
 @app.get("/api/info", tags=["root"])
 async def api_info():
     """
